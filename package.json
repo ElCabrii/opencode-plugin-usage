@@ -1,0 +1,50 @@
+{
+  "name": "opencode-plugin-usage",
+  "version": "0.1.0",
+  "description": "OpenCode v2 plugin providing a tool for models to inspect remaining usage and rate-limit quotas across Claude, OpenAI, Antigravity, and OpenCode Go.",
+  "license": "MIT",
+  "type": "module",
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "usage",
+    "quota",
+    "rate-limits",
+    "claude",
+    "openai",
+    "antigravity",
+    "opencode-go"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./server": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit",
+    "test": "tsc -p tsconfig.test.json && node --test dist-test/tests/*.test.js",
+    "test:build": "tsc -p tsconfig.test.json",
+    "clean": "rm -rf dist dist-test"
+  },
+  "peerDependencies": {
+    "@opencode/plugin": "^2.4.0"
+  },
+  "devDependencies": {
+    "@opencode/plugin": "2.4.6",
+    "@types/node": "^22.0.0",
+    "typescript": "^5.8.0"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}
